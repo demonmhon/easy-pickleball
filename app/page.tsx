@@ -165,24 +165,9 @@ export default function Home() {
         <div className={animationClass} style={{ display: "flex", flexDirection: "column", height: "100%", justifyContent: "space-between", flex: 1 }}>
           {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-            <button
-              onClick={handleBackTour}
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "#ec4899", // Magenta/pink background from target design image
-                border: "none",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                color: "#fff",
-                cursor: "pointer",
-                boxShadow: "0 2px 8px rgba(236, 72, 153, 0.3)"
-              }}
-            >
-              <IconArrowLeft size={18} />
-            </button>
+            <span style={{ fontSize: "12px", fontWeight: "bold", color: "#a3e635", letterSpacing: "1.5px", background: "rgba(163,230,53,0.1)", padding: "4px 8px", borderRadius: "10px" }}>
+              EASY PICKLEBALL
+            </span>
             <span style={{ fontSize: "14px", fontWeight: "bold", color: "#64748b" }}>
               ขั้นตอน {steps[tourStep].id} จาก {steps.length}
             </span>
@@ -226,27 +211,49 @@ export default function Home() {
               ))}
             </div>
 
-            <button
-              onClick={handleNextTour}
-              style={{
-                width: "100%",
-                padding: "16px",
-                borderRadius: "16px",
-                background: "#a3e635",
-                color: "#0f172a",
-                border: "none",
-                fontWeight: "bold",
-                fontSize: "16px",
-                cursor: "pointer",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: "8px",
-                boxShadow: "0 4px 12px rgba(163, 230, 53, 0.2)"
-              }}
-            >
-              {tourStep === steps.length - 1 ? common.finish : common.next} <IconArrowRight size={18} />
-            </button>
+            <div style={{ display: "flex", gap: "12px" }}>
+              <button
+                onClick={handleBackTour}
+                style={{
+                  flex: 1,
+                  padding: "16px",
+                  borderRadius: "16px",
+                  background: "transparent",
+                  color: "#a3e635",
+                  border: "2px solid #a3e635",
+                  fontWeight: "bold",
+                  fontSize: "16px",
+                  cursor: "pointer",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "8px"
+                }}
+              >
+                <IconArrowLeft size={18} /> {common.back}
+              </button>
+              <button
+                onClick={handleNextTour}
+                style={{
+                  flex: 1,
+                  padding: "16px",
+                  borderRadius: "16px",
+                  background: "#a3e635",
+                  color: "#0f172a",
+                  border: "none",
+                  fontWeight: "bold",
+                  fontSize: "16px",
+                  cursor: "pointer",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: "8px",
+                  boxShadow: "0 4px 12px rgba(163, 230, 53, 0.2)"
+                }}
+              >
+                {tourStep === steps.length - 1 ? common.finish : common.next} <IconArrowRight size={18} />
+              </button>
+            </div>
           </div>
         </div>
       )}
