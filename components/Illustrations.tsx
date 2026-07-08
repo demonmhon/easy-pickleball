@@ -7,7 +7,7 @@ interface IllustrationProps {
 export const Illustration: React.FC<IllustrationProps> = ({ type }) => {
   const containerStyle: React.CSSProperties = {
     width: "100%",
-    height: "220px",
+    height: "350px",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -61,191 +61,86 @@ export const Illustration: React.FC<IllustrationProps> = ({ type }) => {
       );
 
     case "court": {
-      const cx = 155;
-      const cy = 52;
-      const iso = (x: number, y: number, z: number = 0) => {
-        const cos = 0.707106781;
-        const sin = 0.707106781;
-        const rx = x * cos - y * sin;
-        const ry = x * sin + y * cos;
-        return {
-          x: cx + rx,
-          y: cy + ry * 0.5 - z
-        };
-      };
-
-      const p1 = iso(-3, 66, 0); 
-      const p1Top = iso(-3, 66, 16); 
-      const p2 = iso(63, 66, 0); 
-      const p2Top = iso(63, 66, 16); 
-      
       return (
         <div style={containerStyle}>
-          <svg width="100%" height="100%" viewBox="30 25 200 135" fill="none">
-            {/* Shadow */}
-            <g transform={`translate(${cx + 5}, ${cy + 15}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#000000" opacity="0.25" />
-            </g>
-
-            {/* 3D Base Extrusion */}
-            {[8, 7, 6, 5, 4, 3, 2, 1].map((i) => (
-              <g key={`base-${i}`} transform={`translate(${cx}, ${cy + i}) scale(1, 0.5) rotate(45)`}>
-                <rect x="-15" y="-15" width="90" height="162" fill="#4a3b32" />
-              </g>
-            ))}
-
-            {/* Top Surface */}
-            <g transform={`translate(${cx}, ${cy}) scale(1, 0.5) rotate(45)`}>
-              {/* Green Boundary */}
-              <rect x="-15" y="-15" width="90" height="162" fill="#65a34e" />
-              {/* Blue Court */}
-              <rect x="0" y="0" width="60" height="132" fill="#4273b8" />
-              {/* Outer Court Line */}
-              <rect x="0" y="0" width="60" height="132" fill="none" stroke="#ffffff" strokeWidth="2" />
-              {/* Kitchen / Non-Volley Zone */}
-              <line x1="0" y1="45" x2="60" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="87" x2="60" y2="87" stroke="#ffffff" strokeWidth="2" />
-              {/* Center Lines */}
-              <line x1="30" y1="0" x2="30" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="87" x2="30" y2="132" stroke="#ffffff" strokeWidth="2" />
-            </g>
+          <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none">
+            {/* Top Half Court */}
+            <polygon points="60,20 140,20 160,100 40,100" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
             
-            {/* Net Mesh Background */}
-            <polygon points={`
-              ${iso(-3, 66, 14).x},${iso(-3, 66, 14).y} 
-              ${iso(63, 66, 14).x},${iso(63, 66, 14).y} 
-              ${iso(63, 66, 0).x},${iso(63, 66, 0).y} 
-              ${iso(-3, 66, 0).x},${iso(-3, 66, 0).y}
-            `} fill="#1e293b" opacity="0.6" />
-            
-            {/* Net Grid */}
-            {Array.from({ length: 4 }).map((_, i) => {
-               const z = (i + 1) * 3;
-               return <line key={`h-${i}`} x1={iso(-3, 66, z).x} y1={iso(-3, 66, z).y} x2={iso(63, 66, z).x} y2={iso(63, 66, z).y} stroke="#ffffff" strokeWidth="0.5" opacity="0.4" />
-            })}
-            {Array.from({ length: 21 }).map((_, i) => {
-               const x = -3 + i * (66 / 20); 
-               return <line key={`v-${i}`} x1={iso(x, 66, 14).x} y1={iso(x, 66, 14).y} x2={iso(x, 66, 0).x} y2={iso(x, 66, 0).y} stroke="#ffffff" strokeWidth="0.5" opacity="0.4" />
-            })}
+            {/* Bottom Half Court */}
+            <polygon points="40,100 160,100 180,180 20,180" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
 
-            {/* Net Top Tape */}
-            <line x1={iso(-3, 66, 14).x} y1={iso(-3, 66, 14).y} x2={iso(63, 66, 14).x} y2={iso(63, 66, 14).y} stroke="#ffffff" strokeWidth="2.5" />
+            {/* Top Kitchen Line */}
+            <line x1="47.5" y1="70" x2="152.5" y2="70" stroke="#ffffff" strokeWidth="2" />
             
-            {/* Posts */}
-            <line x1={p1.x} y1={p1.y} x2={p1Top.x} y2={p1Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
-            <line x1={p2.x} y1={p2.y} x2={p2Top.x} y2={p2Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
+            {/* Bottom Kitchen Line */}
+            <line x1="32.5" y1="130" x2="167.5" y2="130" stroke="#ffffff" strokeWidth="2" />
+            
+            {/* Top Center Line */}
+            <line x1="100" y1="20" x2="100" y2="70" stroke="#ffffff" strokeWidth="2" />
+            
+            {/* Bottom Center Line */}
+            <line x1="100" y1="130" x2="100" y2="180" stroke="#ffffff" strokeWidth="2" />
+            
+            {/* Net */}
+            <rect x="35" y="96" width="130" height="8" fill="#cbd5e1" stroke="#1e293b" strokeWidth="1" />
+            {/* Net mesh pattern */}
+            <path d="M 35 98 L 165 98 M 35 100 L 165 100 M 35 102 L 165 102" stroke="#94a3b8" strokeWidth="0.5" />
+            {/* Net posts */}
+            <rect x="33" y="94" width="4" height="12" fill="#475569" rx="1" />
+            <rect x="163" y="94" width="4" height="12" fill="#475569" rx="1" />
           </svg>
         </div>
       );
     }
 
     case "two_bounce": {
-      const cx = 155;
-      const cy = 52;
-      const iso = (x: number, y: number, z: number = 0) => {
-        const cos = 0.707106781;
-        const sin = 0.707106781;
-        const rx = x * cos - y * sin;
-        const ry = x * sin + y * cos;
-        return {
-          x: cx + rx,
-          y: cy + ry * 0.5 - z
-        };
-      };
-
-      const p1 = iso(-3, 66, 0); 
-      const p1Top = iso(-3, 66, 16); 
-      const p2 = iso(63, 66, 0); 
-      const p2Top = iso(63, 66, 16); 
-      
-      // Serve Points
-      const server = iso(45, 132, 0);
-      const serverHand = iso(45, 132, 10);
-      const bounce1 = iso(15, 30, 0);
-      const bounce1Mid = iso(30, 81, 40); // Control point for serve arc
-      
-      const receiver = iso(15, 0, 0);
-      const bounce2 = iso(30, 100, 0);
-      const bounce2Mid = iso(15, 65, 35); // Control point for return arc
-
       return (
         <div style={containerStyle}>
-          <svg width="100%" height="100%" viewBox="30 25 200 135" fill="none">
-            {/* Shadow */}
-            <g transform={`translate(${cx + 5}, ${cy + 15}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#000000" opacity="0.25" />
-            </g>
-
-            {/* 3D Base Extrusion */}
-            {[8, 7, 6, 5, 4, 3, 2, 1].map((i) => (
-              <g key={`base-${i}`} transform={`translate(${cx}, ${cy + i}) scale(1, 0.5) rotate(45)`}>
-                <rect x="-15" y="-15" width="90" height="162" fill="#4a3b32" />
-              </g>
-            ))}
-
-            {/* Top Surface */}
-            <g transform={`translate(${cx}, ${cy}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#65a34e" />
-              <rect x="0" y="0" width="60" height="132" fill="#4273b8" />
-              <rect x="0" y="0" width="60" height="132" fill="none" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="45" x2="60" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="87" x2="60" y2="87" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="0" x2="30" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="87" x2="30" y2="132" stroke="#ffffff" strokeWidth="2" />
-            </g>
+          <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none">
+            {/* Top Half Court */}
+            <polygon points="60,20 140,20 160,100 40,100" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+            {/* Bottom Half Court */}
+            <polygon points="40,100 160,100 180,180 20,180" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
             
-            {/* Net Mesh Background */}
-            <polygon points={`
-              ${iso(-3, 66, 14).x},${iso(-3, 66, 14).y} 
-              ${iso(63, 66, 14).x},${iso(63, 66, 14).y} 
-              ${iso(63, 66, 0).x},${iso(63, 66, 0).y} 
-              ${iso(-3, 66, 0).x},${iso(-3, 66, 0).y}
-            `} fill="#1e293b" opacity="0.6" />
+            <line x1="47.5" y1="70" x2="152.5" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="32.5" y1="130" x2="167.5" y2="130" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="20" x2="100" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="130" x2="100" y2="180" stroke="#ffffff" strokeWidth="2" />
             
-            {/* Net Grid */}
-            {Array.from({ length: 4 }).map((_, i) => {
-               const z = (i + 1) * 3;
-               return <line key={`h-${i}`} x1={iso(-3, 66, z).x} y1={iso(-3, 66, z).y} x2={iso(63, 66, z).x} y2={iso(63, 66, z).y} stroke="#ffffff" strokeWidth="0.5" opacity="0.4" />
-            })}
-            {Array.from({ length: 21 }).map((_, i) => {
-               const x = -3 + i * (66 / 20); 
-               return <line key={`v-${i}`} x1={iso(x, 66, 14).x} y1={iso(x, 66, 14).y} x2={iso(x, 66, 0).x} y2={iso(x, 66, 0).y} stroke="#ffffff" strokeWidth="0.5" opacity="0.4" />
-            })}
+            {/* Net */}
+            <rect x="35" y="96" width="130" height="8" fill="#cbd5e1" stroke="#1e293b" strokeWidth="1" />
+            <path d="M 35 98 L 165 98 M 35 100 L 165 100 M 35 102 L 165 102" stroke="#94a3b8" strokeWidth="0.5" />
+            <rect x="33" y="94" width="4" height="12" fill="#475569" rx="1" />
+            <rect x="163" y="94" width="4" height="12" fill="#475569" rx="1" />
 
-            {/* Net Top Tape */}
-            <line x1={iso(-3, 66, 14).x} y1={iso(-3, 66, 14).y} x2={iso(63, 66, 14).x} y2={iso(63, 66, 14).y} stroke="#ffffff" strokeWidth="2.5" />
-            
-            {/* Posts */}
-            <line x1={p1.x} y1={p1.y} x2={p1Top.x} y2={p1Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
-            <line x1={p2.x} y1={p2.y} x2={p2Top.x} y2={p2Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
-
-            {/* Players */}
             {/* Server */}
-            <circle cx={server.x} cy={server.y - 12} r="5" fill="#38bdf8" />
-            <path d={`M ${server.x} ${server.y - 12} L ${server.x} ${server.y}`} stroke="#38bdf8" strokeWidth="3" />
-            
+            <circle cx="150" cy="190" r="5" fill="#38bdf8" />
             {/* Receiver */}
-            <circle cx={receiver.x} cy={receiver.y - 12} r="5" fill="#e11d48" />
-            <path d={`M ${receiver.x} ${receiver.y - 12} L ${receiver.x} ${receiver.y}`} stroke="#e11d48" strokeWidth="3" />
+            <circle cx="70" cy="10" r="5" fill="#e11d48" />
 
-            {/* Bounce path of the ball */}
-            {/* Arc 1: Serve */}
-            <path d={`M ${serverHand.x} ${serverHand.y} Q ${bounce1Mid.x} ${bounce1Mid.y} ${bounce1.x} ${bounce1.y}`} stroke="#facc15" strokeWidth="2" strokeDasharray="3 3" fill="none" />
-            <circle cx={bounce1.x} cy={bounce1.y} r="4" fill="#facc15" />
-            <circle cx={bounce1.x} cy={bounce1.y} r="8" stroke="#facc15" strokeWidth="1" fill="none" opacity="0.6" />
-            
-            {/* Arc 2: Return */}
-            {/* Ball travels from receiver (iso(15, 0, 10)) to bounce2 */}
-            <path d={`M ${iso(15, 0, 10).x} ${iso(15, 0, 10).y} Q ${bounce2Mid.x} ${bounce2Mid.y} ${bounce2.x} ${bounce2.y}`} stroke="#a3e635" strokeWidth="2" strokeDasharray="3 3" fill="none" />
-            <circle cx={bounce2.x} cy={bounce2.y} r="4" fill="#a3e635" />
-            <circle cx={bounce2.x} cy={bounce2.y} r="8" stroke="#a3e635" strokeWidth="1" fill="none" opacity="0.6" />
+            {/* Serve path */}
+            <path d="M 150 190 Q 140 100 75 45" stroke="#facc15" strokeWidth="2" strokeDasharray="4 4" fill="none" />
+            <circle cx="75" cy="45" r="4" fill="#facc15" />
+            <circle cx="75" cy="45" r="10" stroke="#facc15" strokeWidth="1.5" fill="none" opacity="0.8">
+              <animate attributeName="r" values="4;12;4" dur="1.5s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="1;0;1" dur="1.5s" repeatCount="indefinite" />
+            </circle>
 
-            {/* Text Labels with dark backdrop for readability */}
-            <rect x={bounce1.x - 30} y={bounce1.y - 20} width="60" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={bounce1.x} y={bounce1.y - 11} fill="#facc15" fontSize="8" fontWeight="bold" textAnchor="middle">เด้ง 1 (ฝั่งรับ)</text>
+            {/* Return path */}
+            <path d="M 70 10 Q 50 80 60 155" stroke="#a3e635" strokeWidth="2" strokeDasharray="4 4" fill="none" />
+            <circle cx="60" cy="155" r="4" fill="#a3e635" />
+            <circle cx="60" cy="155" r="10" stroke="#a3e635" strokeWidth="1.5" fill="none" opacity="0.8">
+              <animate attributeName="r" values="4;12;4" dur="1.5s" repeatCount="indefinite" begin="0.75s" />
+              <animate attributeName="opacity" values="1;0;1" dur="1.5s" repeatCount="indefinite" begin="0.75s" />
+            </circle>
+
+            {/* Labels */}
+            <rect x="50" y="25" width="50" height="12" rx="2" fill="#0f172a" opacity="0.8" />
+            <text x="75" y="34" fill="#facc15" fontSize="7" fontWeight="bold" textAnchor="middle">เด้ง 1 (ฝั่งรับ)</text>
             
-            <rect x={bounce2.x - 32} y={bounce2.y + 8} width="64" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={bounce2.x} y={bounce2.y + 17} fill="#a3e635" fontSize="8" fontWeight="bold" textAnchor="middle">เด้ง 2 (ฝั่งเสิร์ฟ)</text>
+            <rect x="35" y="165" width="50" height="12" rx="2" fill="#0f172a" opacity="0.8" />
+            <text x="60" y="174" fill="#a3e635" fontSize="7" fontWeight="bold" textAnchor="middle">เด้ง 2 (ฝั่งเสิร์ฟ)</text>
           </svg>
         </div>
       );
@@ -297,159 +192,93 @@ export const Illustration: React.FC<IllustrationProps> = ({ type }) => {
       );
 
     case "kitchen": {
-      const cx = 155;
-      const cy = 52;
-      const iso = (x: number, y: number, z: number = 0) => {
-        const cos = 0.707106781;
-        const sin = 0.707106781;
-        const rx = x * cos - y * sin;
-        const ry = x * sin + y * cos;
-        return {
-          x: cx + rx,
-          y: cy + ry * 0.5 - z
-        };
-      };
-
-      const p1 = iso(-3, 66, 0); 
-      const p1Top = iso(-3, 66, 16); 
-      const p2 = iso(63, 66, 0); 
-      const p2Top = iso(63, 66, 16); 
-      
-      const pBad = iso(45, 87, 0);
-      const pBadHand = iso(45, 87, 12);
-      const badBallIncoming = iso(25, 65, 14); // Ball flying in over net
-      const badBallHit = iso(35, 75, 12);      // Ball hit in the air
-
-      const pGood = iso(15, 55, 0);
-      const pGoodHand = iso(15, 55, 10);
-      const goodBallBounce = iso(15, 62, 0);   // Ball hitting ground
-      const goodBallHit = iso(15, 58, 6);      // Ball hit after bounce
-
       return (
         <div style={containerStyle}>
           <style>
             {`
-              .anim-step-1 { animation: step1 3s infinite; }
-              .anim-step-2 { animation: step2 3s infinite; }
-              .anim-step-3 { animation: step3 3s infinite; }
+              .anim-step-1 { animation: k-step1 4s infinite; }
+              .anim-step-2 { animation: k-step2 4s infinite; }
+              .anim-step-3 { animation: k-step3 4s infinite; }
               
-              @keyframes step1 {
-                0%, 25% { opacity: 1; }
-                30%, 100% { opacity: 0; }
+              @keyframes k-step1 {
+                0%, 30% { opacity: 1; }
+                35%, 100% { opacity: 0; }
               }
-              @keyframes step2 {
-                0%, 25% { opacity: 0; }
-                30%, 55% { opacity: 1; }
-                60%, 100% { opacity: 0; }
+              @keyframes k-step2 {
+                0%, 30% { opacity: 0; }
+                35%, 60% { opacity: 1; }
+                65%, 100% { opacity: 0; }
               }
-              @keyframes step3 {
-                0%, 45% { opacity: 0; transform: scale(0.5); }
-                55%, 90% { opacity: 1; transform: scale(1); }
-                95%, 100% { opacity: 0; transform: scale(0.8); }
+              @keyframes k-step3 {
+                0%, 60% { opacity: 0; }
+                65%, 95% { opacity: 1; }
+                100% { opacity: 0; }
               }
             `}
           </style>
-          <svg width="100%" height="100%" viewBox="30 25 200 135" fill="none">
-            {/* Shadow */}
-            <g transform={`translate(${cx + 5}, ${cy + 15}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#000000" opacity="0.25" />
-            </g>
-
-            {/* 3D Base Extrusion */}
-            {[8, 7, 6, 5, 4, 3, 2, 1].map((i) => (
-              <g key={`base-${i}`} transform={`translate(${cx}, ${cy + i}) scale(1, 0.5) rotate(45)`}>
-                <rect x="-15" y="-15" width="90" height="162" fill="#4a3b32" />
-              </g>
-            ))}
-
-            {/* Top Surface */}
-            <g transform={`translate(${cx}, ${cy}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#65a34e" />
-              <rect x="0" y="0" width="60" height="132" fill="#4273b8" />
-              
-              {/* Highlight Kitchen area in red */}
-              <rect x="0" y="45" width="60" height="42" fill="#ef4444" opacity="0.35" />
-              
-              <rect x="0" y="0" width="60" height="132" fill="none" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="45" x2="60" y2="45" stroke="#ffffff" strokeWidth="2.5" />
-              <line x1="0" y1="87" x2="60" y2="87" stroke="#ffffff" strokeWidth="2.5" />
-              <line x1="30" y1="0" x2="30" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="87" x2="30" y2="132" stroke="#ffffff" strokeWidth="2" />
-            </g>
+          <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none">
+            {/* Top Half Court */}
+            <polygon points="60,20 140,20 160,100 40,100" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+            {/* Bottom Half Court */}
+            <polygon points="40,100 160,100 180,180 20,180" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
             
-            {/* Net Mesh Background */}
-            <polygon points={`
-              ${iso(-3, 66, 14).x},${iso(-3, 66, 14).y} 
-              ${iso(63, 66, 14).x},${iso(63, 66, 14).y} 
-              ${iso(63, 66, 0).x},${iso(63, 66, 0).y} 
-              ${iso(-3, 66, 0).x},${iso(-3, 66, 0).y}
-            `} fill="#1e293b" opacity="0.6" />
-            
-            {/* Net Grid */}
-            {Array.from({ length: 4 }).map((_, i) => {
-               const z = (i + 1) * 3;
-               return <line key={`h-${i}`} x1={iso(-3, 66, z).x} y1={iso(-3, 66, z).y} x2={iso(63, 66, z).x} y2={iso(63, 66, z).y} stroke="#ffffff" strokeWidth="0.5" opacity="0.4" />
-            })}
-            {Array.from({ length: 21 }).map((_, i) => {
-               const x = -3 + i * (66 / 20); 
-               return <line key={`v-${i}`} x1={iso(x, 66, 14).x} y1={iso(x, 66, 14).y} x2={iso(x, 66, 0).x} y2={iso(x, 66, 0).y} stroke="#ffffff" strokeWidth="0.5" opacity="0.4" />
-            })}
+            {/* Highlight Bottom Kitchen */}
+            <polygon points="40,100 160,100 167.5,130 32.5,130" fill="#ef4444" opacity="0.35" />
 
-            {/* Net Top Tape */}
-            <line x1={iso(-3, 66, 14).x} y1={iso(-3, 66, 14).y} x2={iso(63, 66, 14).x} y2={iso(63, 66, 14).y} stroke="#ffffff" strokeWidth="2.5" />
+            <line x1="47.5" y1="70" x2="152.5" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="32.5" y1="130" x2="167.5" y2="130" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="20" x2="100" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="130" x2="100" y2="180" stroke="#ffffff" strokeWidth="2" />
             
-            {/* Posts */}
-            <line x1={p1.x} y1={p1.y} x2={p1Top.x} y2={p1Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
-            <line x1={p2.x} y1={p2.y} x2={p2Top.x} y2={p2Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
+            {/* Net */}
+            <rect x="35" y="96" width="130" height="8" fill="#cbd5e1" stroke="#1e293b" strokeWidth="1" />
+            <path d="M 35 98 L 165 98 M 35 100 L 165 100 M 35 102 L 165 102" stroke="#94a3b8" strokeWidth="0.5" />
+            <rect x="33" y="94" width="4" height="12" fill="#475569" rx="1" />
+            <rect x="163" y="94" width="4" height="12" fill="#475569" rx="1" />
 
-            {/* STATIC: Players Bodies */}
-            <circle cx={pBad.x} cy={pBad.y - 12} r="5" fill="#ef4444" />
-            <path d={`M ${pBad.x} ${pBad.y - 12} L ${pBad.x} ${pBad.y}`} stroke="#ef4444" strokeWidth="3" />
-            
-            <circle cx={pGood.x} cy={pGood.y - 12} r="5" fill="#22c55e" />
-            <path d={`M ${pGood.x} ${pGood.y - 12} L ${pGood.x} ${pGood.y}`} stroke="#22c55e" strokeWidth="3" />
+            {/* Bad Player (Left, inside kitchen) */}
+            <circle cx="70" cy="115" r="5" fill="#ef4444" />
+            {/* Good Player (Right, behind kitchen) */}
+            <circle cx="130" cy="150" r="5" fill="#22c55e" />
 
             {/* BAD ACTION ANIMATION */}
             {/* Frame 1: Ball flying in */}
             <g className="anim-step-1">
-              <circle cx={badBallIncoming.x} cy={badBallIncoming.y} r="4" fill="#facc15" />
-              <path d={`M ${iso(15, 55, 16).x} ${iso(15, 55, 16).y} Q ${iso(20, 60, 15).x} ${iso(20, 60, 15).y} ${badBallIncoming.x} ${badBallIncoming.y}`} stroke="#facc15" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
+              <circle cx="70" cy="40" r="4" fill="#facc15" />
+              <path d="M 70 40 Q 70 80 70 105" stroke="#facc15" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
             </g>
             {/* Frame 2: Hitting ball in air */}
             <g className="anim-step-2">
-              <path d={`M ${pBad.x} ${pBad.y - 8} L ${pBadHand.x} ${pBadHand.y}`} stroke="#ef4444" strokeWidth="2" />
-              <circle cx={badBallHit.x} cy={badBallHit.y} r="4" fill="#facc15" />
+              <path d="M 70 115 L 70 105" stroke="#ef4444" strokeWidth="2" />
+              <circle cx="70" cy="105" r="4" fill="#facc15" />
             </g>
             {/* Frame 3: Result X */}
-            <g className="anim-step-3" style={{ transformOrigin: `${badBallHit.x}px ${badBallHit.y}px` }}>
-              <path d={`M ${pBad.x} ${pBad.y - 8} L ${pBadHand.x} ${pBadHand.y}`} stroke="#ef4444" strokeWidth="2" opacity="0.5" />
-              <path d={`M ${badBallHit.x - 6} ${badBallHit.y - 6} L ${badBallHit.x + 6} ${badBallHit.y + 6} M ${badBallHit.x - 6} ${badBallHit.y + 6} L ${badBallHit.x + 6} ${badBallHit.y - 6}`} stroke="#ef4444" strokeWidth="3" />
+            <g className="anim-step-3" style={{ transformOrigin: "70px 105px" }}>
+              <path d="M 70 115 L 70 105" stroke="#ef4444" strokeWidth="2" opacity="0.5" />
+              <path d="M 64 99 L 76 111 M 64 111 L 76 99" stroke="#ef4444" strokeWidth="3" />
             </g>
-            {/* Label */}
-            <rect x={pBad.x - 30} y={pBad.y + 5} width="66" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={pBad.x + 3} y={pBad.y + 14} fill="#fca5a5" fontSize="8" fontWeight="bold" textAnchor="middle">วอลเลย์ในครัว ❌</text>
-
+            <rect x="40" y="135" width="60" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+            <text x="70" y="144" fill="#fca5a5" fontSize="7" fontWeight="bold" textAnchor="middle">วอลเลย์ในครัว ❌</text>
 
             {/* GOOD ACTION ANIMATION */}
             {/* Frame 1: Ball bouncing */}
             <g className="anim-step-1">
-              <circle cx={goodBallBounce.x} cy={goodBallBounce.y} r="4" fill="#facc15" />
-              <path d={`M ${iso(15, 75, 14).x} ${iso(15, 75, 14).y} Q ${iso(15, 68, 4).x} ${iso(15, 68, 4).y} ${goodBallBounce.x} ${goodBallBounce.y}`} stroke="#facc15" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
+              <circle cx="130" cy="120" r="4" fill="#facc15" />
+              <path d="M 130 40 Q 130 80 130 120" stroke="#facc15" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
             </g>
             {/* Frame 2: Hitting after bounce */}
             <g className="anim-step-2">
-              <path d={`M ${pGood.x} ${pGood.y - 8} L ${pGoodHand.x} ${pGoodHand.y}`} stroke="#22c55e" strokeWidth="2" />
-              <circle cx={goodBallHit.x} cy={goodBallHit.y} r="4" fill="#facc15" />
-              <path d={`M ${goodBallBounce.x} ${goodBallBounce.y} Q ${iso(15, 60, 3).x} ${iso(15, 60, 3).y} ${goodBallHit.x} ${goodBallHit.y}`} stroke="#facc15" strokeWidth="1" strokeDasharray="2 2" fill="none" />
+              <path d="M 130 150 L 130 130" stroke="#22c55e" strokeWidth="2" />
+              <circle cx="130" cy="130" r="4" fill="#facc15" />
+              <path d="M 130 120 Q 130 125 130 130" stroke="#facc15" strokeWidth="1" strokeDasharray="2 2" fill="none" />
             </g>
             {/* Frame 3: Result Check */}
-            <g className="anim-step-3" style={{ transformOrigin: `${goodBallHit.x}px ${goodBallHit.y}px` }}>
-              <path d={`M ${pGood.x} ${pGood.y - 8} L ${pGoodHand.x} ${pGoodHand.y}`} stroke="#22c55e" strokeWidth="2" opacity="0.5" />
-              <path d={`M ${goodBallHit.x - 5} ${goodBallHit.y - 2} L ${goodBallHit.x - 1} ${goodBallHit.y + 4} L ${goodBallHit.x + 6} ${goodBallHit.y - 6}`} stroke="#22c55e" strokeWidth="3" fill="none" />
+            <g className="anim-step-3" style={{ transformOrigin: "130px 130px" }}>
+              <path d="M 130 150 L 130 130" stroke="#22c55e" strokeWidth="2" opacity="0.5" />
+              <path d="M 125 128 L 129 134 L 136 124" stroke="#22c55e" strokeWidth="3" fill="none" />
             </g>
-            {/* Label */}
-            <rect x={pGood.x - 45} y={pGood.y - 26} width="66" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={pGood.x - 12} y={pGood.y - 17} fill="#bbf7d0" fontSize="8" fontWeight="bold" textAnchor="middle">เด้งแล้วตีได้ ✅</text>
+            <rect x="100" y="165" width="60" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+            <text x="130" y="174" fill="#bbf7d0" fontSize="7" fontWeight="bold" textAnchor="middle">เด้งแล้วตีได้ ✅</text>
           </svg>
         </div>
       );
@@ -496,163 +325,119 @@ export const Illustration: React.FC<IllustrationProps> = ({ type }) => {
       );
 
     case "switching": {
-      const cx = 155;
-      const cy = 52;
-      const iso = (x: number, y: number, z: number = 0) => {
-        const cos = 0.707106781;
-        const sin = 0.707106781;
-        const rx = x * cos - y * sin;
-        const ry = x * sin + y * cos;
-        return {
-          x: cx + rx,
-          y: cy + ry * 0.5 - z
-        };
-      };
-
-      const p1 = iso(-3, 66, 0); 
-      const p1Top = iso(-3, 66, 16); 
-      const p2 = iso(63, 66, 0); 
-      const p2Top = iso(63, 66, 16); 
-      
-      const serverRight = iso(45, 110, 0);
-      const serverLeft = iso(15, 110, 0);
-      const receiverRight = iso(15, 20, 0); // Receiver stands cross-court
-      const receiverLeft = iso(45, 20, 0); // Partner stands on the other side
-
       return (
         <div style={containerStyle}>
           <style>
             {`
-              .switch-step-1 { animation: sw-step1 4s infinite; }
-              .switch-step-2 { animation: sw-step2 4s infinite; }
-              .switch-step-3 { animation: sw-step3 4s infinite; }
+              .sw-phase-1 { animation: sw-phase-1 10s infinite; }
+              .sw-ball { animation: sw-ball 10s infinite linear; }
+              .sw-serve-text { animation: sw-serve-text 10s infinite; }
+              .sw-rally-text { animation: sw-rally-text 10s infinite; }
+              .sw-score { animation: sw-score 10s infinite; }
+              .sw-switch { animation: sw-switch 10s infinite; }
               
-              @keyframes sw-step1 {
-                0%, 30% { opacity: 1; }
-                35%, 100% { opacity: 0; }
+              @keyframes sw-phase-1 {
+                0%, 67% { opacity: 1; }
+                68%, 100% { opacity: 0; }
               }
-              @keyframes sw-step2 {
-                0%, 30% { opacity: 0; transform: translateY(5px); }
-                35%, 60% { opacity: 1; transform: translateY(0px); }
-                65%, 100% { opacity: 0; }
+              @keyframes sw-ball {
+                0%, 10% { transform: translate(150px, 190px); opacity: 0; }
+                11% { transform: translate(150px, 190px); opacity: 1; }
+                18% { transform: translate(70px, 10px); }
+                25% { transform: translate(50px, 190px); }
+                32% { transform: translate(130px, 10px); }
+                39% { transform: translate(150px, 190px); }
+                46% { transform: translate(100px, 100px); opacity: 1; }
+                48%, 100% { transform: translate(100px, 100px); opacity: 0; }
               }
-              @keyframes sw-step3 {
-                0%, 60% { opacity: 0; }
-                65%, 95% { opacity: 1; }
+              @keyframes sw-serve-text {
+                0%, 18% { opacity: 1; }
+                19%, 100% { opacity: 0; }
+              }
+              @keyframes sw-rally-text {
+                0%, 18% { opacity: 0; }
+                19%, 48% { opacity: 1; }
+                49%, 100% { opacity: 0; }
+              }
+              @keyframes sw-score {
+                0%, 48% { opacity: 0; transform: translateY(5px); }
+                50%, 65% { opacity: 1; transform: translateY(0px); }
+                67%, 100% { opacity: 0; }
+              }
+              @keyframes sw-switch {
+                0%, 67% { opacity: 0; }
+                69%, 98% { opacity: 1; }
                 100% { opacity: 0; }
               }
             `}
           </style>
-          <svg width="100%" height="100%" viewBox="30 25 200 135" fill="none">
-            {/* Shadow */}
-            <g transform={`translate(${cx + 5}, ${cy + 15}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#000000" opacity="0.25" />
-            </g>
-
-            {/* 3D Base Extrusion */}
-            {[8, 7, 6, 5, 4, 3, 2, 1].map((i) => (
-              <g key={`base-${i}`} transform={`translate(${cx}, ${cy + i}) scale(1, 0.5) rotate(45)`}>
-                <rect x="-15" y="-15" width="90" height="162" fill="#4a3b32" />
-              </g>
-            ))}
-
-            {/* Top Surface */}
-            <g transform={`translate(${cx}, ${cy}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#65a34e" />
-              <rect x="0" y="0" width="60" height="132" fill="#4273b8" />
-              <rect x="0" y="0" width="60" height="132" fill="none" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="45" x2="60" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="87" x2="60" y2="87" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="0" x2="30" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="87" x2="30" y2="132" stroke="#ffffff" strokeWidth="2" />
-            </g>
+          <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none">
+            {/* Top Half Court */}
+            <polygon points="60,20 140,20 160,100 40,100" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+            {/* Bottom Half Court */}
+            <polygon points="40,100 160,100 180,180 20,180" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
             
-            {/* Net Mesh Background */}
-            <polygon points={`
-              ${iso(-3, 66, 14).x},${iso(-3, 66, 14).y} 
-              ${iso(63, 66, 14).x},${iso(63, 66, 14).y} 
-              ${iso(63, 66, 0).x},${iso(63, 66, 0).y} 
-              ${iso(-3, 66, 0).x},${iso(-3, 66, 0).y}
-            `} fill="#1e293b" opacity="0.6" />
+            <line x1="47.5" y1="70" x2="152.5" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="32.5" y1="130" x2="167.5" y2="130" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="20" x2="100" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="130" x2="100" y2="180" stroke="#ffffff" strokeWidth="2" />
             
-            {/* Net Top Tape */}
-            <line x1={iso(-3, 66, 14).x} y1={iso(-3, 66, 14).y} x2={iso(63, 66, 14).x} y2={iso(63, 66, 14).y} stroke="#ffffff" strokeWidth="2.5" />
-            
-            {/* Posts */}
-            <line x1={p1.x} y1={p1.y} x2={p1Top.x} y2={p1Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
-            <line x1={p2.x} y1={p2.y} x2={p2Top.x} y2={p2Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
+            {/* Net */}
+            <rect x="35" y="96" width="130" height="8" fill="#cbd5e1" stroke="#1e293b" strokeWidth="1" />
+            <path d="M 35 98 L 165 98 M 35 100 L 165 100 M 35 102 L 165 102" stroke="#94a3b8" strokeWidth="0.5" />
+            <rect x="33" y="94" width="4" height="12" fill="#475569" rx="1" />
+            <rect x="163" y="94" width="4" height="12" fill="#475569" rx="1" />
 
-            {/* Receivers (Static) */}
-            <circle cx={receiverRight.x} cy={receiverRight.y - 12} r="5" fill="#e11d48" />
-            <path d={`M ${receiverRight.x} ${receiverRight.y - 12} L ${receiverRight.x} ${receiverRight.y}`} stroke="#e11d48" strokeWidth="3" />
-            <circle cx={receiverLeft.x} cy={receiverLeft.y - 12} r="5" fill="#e11d48" opacity="0.6" />
-            <path d={`M ${receiverLeft.x} ${receiverLeft.y - 12} L ${receiverLeft.x} ${receiverLeft.y}`} stroke="#e11d48" strokeWidth="3" opacity="0.6" />
+            {/* Receivers (Top) */}
+            <circle cx="70" cy="10" r="5" fill="#e11d48" />
+            <circle cx="130" cy="10" r="5" fill="#e11d48" opacity="0.6" />
+            <rect x="45" y="15" width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+            <text x="70" y="24" fill="#fca5a5" fontSize="7" textAnchor="middle">ฝ่ายรับ (ยืนที่เดิม)</text>
 
-            <rect x={receiverRight.x - 25} y={receiverRight.y - 25} width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={receiverRight.x} y={receiverRight.y - 16} fill="#fca5a5" fontSize="7" textAnchor="middle">ฝ่ายรับ (ยืนที่เดิม)</text>
-
-            {/* Frame 1: Server on Right */}
-            <g className="switch-step-1">
-              <circle cx={serverRight.x} cy={serverRight.y - 12} r="5" fill="#38bdf8" />
-              <path d={`M ${serverRight.x} ${serverRight.y - 12} L ${serverRight.x} ${serverRight.y}`} stroke="#38bdf8" strokeWidth="3" />
-              <path d={`M ${serverRight.x} ${serverRight.y - 8} Q ${iso(30, 65, 20).x} ${iso(30, 65, 20).y} ${receiverRight.x} ${receiverRight.y - 8}`} stroke="#facc15" strokeWidth="1" strokeDasharray="2 2" fill="none" />
-              <circle cx={serverLeft.x} cy={serverLeft.y - 12} r="5" fill="#38bdf8" opacity="0.2" />
-              
-              <rect x={serverRight.x - 25} y={serverRight.y + 5} width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-              <text x={serverRight.x} y={serverRight.y + 14} fill="#bae6fd" fontSize="7" textAnchor="middle">เริ่มเสิร์ฟขวา</text>
+            {/* Server Bodies during serve/rally/score */}
+            <g className="sw-phase-1">
+              <circle cx="150" cy="190" r="5" fill="#38bdf8" />
+              <circle cx="50" cy="190" r="5" fill="#38bdf8" opacity="0.2" />
             </g>
 
-            {/* Frame 2: Score! */}
-            <g className="switch-step-2">
-              <circle cx={serverRight.x} cy={serverRight.y - 12} r="5" fill="#38bdf8" />
-              <path d={`M ${serverRight.x} ${serverRight.y - 12} L ${serverRight.x} ${serverRight.y}`} stroke="#38bdf8" strokeWidth="3" />
-              <circle cx={serverLeft.x} cy={serverLeft.y - 12} r="5" fill="#38bdf8" opacity="0.2" />
-              
-              <rect x={serverRight.x - 30} y={serverRight.y - 32} width="40" height="16" rx="8" fill="#a3e635" />
-              <text x={serverRight.x - 10} y={serverRight.y - 21} fill="#0f172a" fontSize="10" fontWeight="bold" textAnchor="middle">+1 แต้ม</text>
+            {/* Serve Text & Path */}
+            <g className="sw-serve-text">
+              <path d="M 150 190 L 70 10" stroke="#facc15" strokeWidth="1.5" strokeDasharray="3 3" fill="none" opacity="0.7" />
+              <rect x="125" y="160" width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+              <text x="150" y="169" fill="#bae6fd" fontSize="7" textAnchor="middle">เริ่มเสิร์ฟขวา</text>
             </g>
 
-            {/* Frame 3: Server switched to Left */}
-            <g className="switch-step-3">
-              <circle cx={serverLeft.x} cy={serverLeft.y - 12} r="5" fill="#38bdf8" />
-              <path d={`M ${serverLeft.x} ${serverLeft.y - 12} L ${serverLeft.x} ${serverLeft.y}`} stroke="#38bdf8" strokeWidth="3" />
-              <circle cx={serverRight.x} cy={serverRight.y - 12} r="5" fill="#38bdf8" opacity="0.2" />
-              
-              <path d={`M ${serverRight.x - 10} ${serverRight.y} Q ${iso(30, 110, 5).x} ${iso(30, 110, 5).y} ${serverLeft.x + 10} ${serverLeft.y}`} stroke="#facc15" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
+            {/* Ball Animation */}
+            <circle className="sw-ball" cx="0" cy="0" r="4" fill="#facc15" />
 
-              <rect x={serverLeft.x - 32} y={serverLeft.y + 5} width="64" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-              <text x={serverLeft.x} y={serverLeft.y + 14} fill="#a3e635" fontSize="7" textAnchor="middle" fontWeight="bold">ได้แต้ม สลับไปซ้าย</text>
+            {/* Rally Text */}
+            <g className="sw-rally-text">
+              <rect x="70" y="94" width="60" height="12" rx="2" fill="#0f172a" opacity="0.8" />
+              <text x="100" y="103" fill="#facc15" fontSize="7" textAnchor="middle" fontWeight="bold">ตีโต้กัน...</text>
             </g>
 
+            {/* Score Text */}
+            <g className="sw-score">
+              <rect x="130" y="140" width="40" height="16" rx="8" fill="#a3e635" />
+              <text x="150" y="151" fill="#0f172a" fontSize="10" fontWeight="bold" textAnchor="middle">+1 แต้ม</text>
+            </g>
+
+            {/* Switch Phase */}
+            <g className="sw-switch">
+              <circle cx="50" cy="190" r="5" fill="#38bdf8" />
+              <circle cx="150" cy="190" r="5" fill="#38bdf8" opacity="0.2" />
+              
+              <path d="M 140 190 Q 100 170 60 190" stroke="#facc15" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
+
+              <rect x="20" y="160" width="60" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+              <text x="50" y="169" fill="#a3e635" fontSize="7" textAnchor="middle" fontWeight="bold">ได้แต้ม สลับไปซ้าย</text>
+            </g>
           </svg>
         </div>
       );
     }
 
     case "doubles": {
-      const cx = 155;
-      const cy = 52;
-      const iso = (x: number, y: number, z: number = 0) => {
-        const cos = 0.707106781;
-        const sin = 0.707106781;
-        const rx = x * cos - y * sin;
-        const ry = x * sin + y * cos;
-        return {
-          x: cx + rx,
-          y: cy + ry * 0.5 - z
-        };
-      };
-
-      const p1 = iso(-3, 66, 0); 
-      const p1Top = iso(-3, 66, 16); 
-      const p2 = iso(63, 66, 0); 
-      const p2Top = iso(63, 66, 16); 
-      
-      const server1 = iso(45, 110, 0);
-      const server2 = iso(15, 110, 0);
-      const receiver1 = iso(15, 20, 0);
-      const receiver2 = iso(45, 20, 0);
-
       return (
         <div style={containerStyle}>
           <style>
@@ -677,94 +462,66 @@ export const Illustration: React.FC<IllustrationProps> = ({ type }) => {
               }
             `}
           </style>
-          <svg width="100%" height="100%" viewBox="30 25 200 135" fill="none">
-            {/* Shadow */}
-            <g transform={`translate(${cx + 5}, ${cy + 15}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#000000" opacity="0.25" />
-            </g>
-
-            {/* 3D Base Extrusion */}
-            {[8, 7, 6, 5, 4, 3, 2, 1].map((i) => (
-              <g key={`base-${i}`} transform={`translate(${cx}, ${cy + i}) scale(1, 0.5) rotate(45)`}>
-                <rect x="-15" y="-15" width="90" height="162" fill="#4a3b32" />
-              </g>
-            ))}
-
-            {/* Top Surface */}
-            <g transform={`translate(${cx}, ${cy}) scale(1, 0.5) rotate(45)`}>
-              <rect x="-15" y="-15" width="90" height="162" fill="#65a34e" />
-              <rect x="0" y="0" width="60" height="132" fill="#4273b8" />
-              <rect x="0" y="0" width="60" height="132" fill="none" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="45" x2="60" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="0" y1="87" x2="60" y2="87" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="0" x2="30" y2="45" stroke="#ffffff" strokeWidth="2" />
-              <line x1="30" y1="87" x2="30" y2="132" stroke="#ffffff" strokeWidth="2" />
-            </g>
+          <svg width="100%" height="100%" viewBox="0 0 200 200" fill="none">
+            {/* Top Half Court */}
+            <polygon points="60,20 140,20 160,100 40,100" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
+            {/* Bottom Half Court */}
+            <polygon points="40,100 160,100 180,180 20,180" fill="#4273b8" stroke="#ffffff" strokeWidth="2" strokeLinejoin="round" />
             
-            {/* Net Mesh Background */}
-            <polygon points={`
-              ${iso(-3, 66, 14).x},${iso(-3, 66, 14).y} 
-              ${iso(63, 66, 14).x},${iso(63, 66, 14).y} 
-              ${iso(63, 66, 0).x},${iso(63, 66, 0).y} 
-              ${iso(-3, 66, 0).x},${iso(-3, 66, 0).y}
-            `} fill="#1e293b" opacity="0.6" />
+            <line x1="47.5" y1="70" x2="152.5" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="32.5" y1="130" x2="167.5" y2="130" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="20" x2="100" y2="70" stroke="#ffffff" strokeWidth="2" />
+            <line x1="100" y1="130" x2="100" y2="180" stroke="#ffffff" strokeWidth="2" />
             
-            {/* Net Top Tape */}
-            <line x1={iso(-3, 66, 14).x} y1={iso(-3, 66, 14).y} x2={iso(63, 66, 14).x} y2={iso(63, 66, 14).y} stroke="#ffffff" strokeWidth="2.5" />
-            
-            {/* Posts */}
-            <line x1={p1.x} y1={p1.y} x2={p1Top.x} y2={p1Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
-            <line x1={p2.x} y1={p2.y} x2={p2Top.x} y2={p2Top.y} stroke="#8c4a23" strokeWidth="4" strokeLinecap="round" />
+            {/* Net */}
+            <rect x="35" y="96" width="130" height="8" fill="#cbd5e1" stroke="#1e293b" strokeWidth="1" />
+            <path d="M 35 98 L 165 98 M 35 100 L 165 100 M 35 102 L 165 102" stroke="#94a3b8" strokeWidth="0.5" />
+            <rect x="33" y="94" width="4" height="12" fill="#475569" rx="1" />
+            <rect x="163" y="94" width="4" height="12" fill="#475569" rx="1" />
 
-            {/* Receivers (Static) */}
-            <circle cx={receiver1.x} cy={receiver1.y - 12} r="5" fill="#e11d48" />
-            <path d={`M ${receiver1.x} ${receiver1.y - 12} L ${receiver1.x} ${receiver1.y}`} stroke="#e11d48" strokeWidth="3" />
-            <circle cx={receiver2.x} cy={receiver2.y - 12} r="5" fill="#e11d48" />
-            <path d={`M ${receiver2.x} ${receiver2.y - 12} L ${receiver2.x} ${receiver2.y}`} stroke="#e11d48" strokeWidth="3" />
-
-            <rect x={receiver1.x - 22} y={receiver1.y - 25} width="44" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={receiver1.x} y={receiver1.y - 16} fill="#fca5a5" fontSize="7" textAnchor="middle">ฝ่ายรับ</text>
+            {/* Receivers (Top) */}
+            <circle cx="70" cy="10" r="5" fill="#e11d48" />
+            <circle cx="130" cy="10" r="5" fill="#e11d48" />
+            <rect x="45" y="20" width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+            <text x="70" y="29" fill="#fca5a5" fontSize="7" textAnchor="middle">ฝ่ายรับ</text>
 
             {/* Server Bodies (Always visible) */}
-            <circle cx={server1.x} cy={server1.y - 12} r="5" fill="#38bdf8" />
-            <path d={`M ${server1.x} ${server1.y - 12} L ${server1.x} ${server1.y}`} stroke="#38bdf8" strokeWidth="3" />
-            <rect x={server1.x - 20} y={server1.y + 5} width="40" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={server1.x} y={server1.y + 14} fill="#bae6fd" fontSize="7" textAnchor="middle">ผู้เสิร์ฟ 1</text>
+            <circle cx="150" cy="190" r="5" fill="#38bdf8" />
+            <rect x="125" y="165" width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+            <text x="150" y="174" fill="#bae6fd" fontSize="7" textAnchor="middle">ผู้เสิร์ฟ 1</text>
             
-            <circle cx={server2.x} cy={server2.y - 12} r="5" fill="#0ea5e9" />
-            <path d={`M ${server2.x} ${server2.y - 12} L ${server2.x} ${server2.y}`} stroke="#0ea5e9" strokeWidth="3" />
-            <rect x={server2.x - 20} y={server2.y + 5} width="40" height="12" rx="2" fill="#0f172a" opacity="0.75" />
-            <text x={server2.x} y={server2.y + 14} fill="#bae6fd" fontSize="7" textAnchor="middle">ผู้เสิร์ฟ 2</text>
+            <circle cx="50" cy="190" r="5" fill="#0ea5e9" />
+            <rect x="25" y="165" width="50" height="12" rx="2" fill="#0f172a" opacity="0.75" />
+            <text x="50" y="174" fill="#bae6fd" fontSize="7" textAnchor="middle">ผู้เสิร์ฟ 2</text>
 
             {/* Frame 1: Server 1 Serves */}
             <g className="dbl-step-1">
-              <circle cx={server1.x} cy={server1.y} r="15" fill="#facc15" opacity="0.2" />
-              <path d={`M ${server1.x} ${server1.y - 8} Q ${iso(30, 65, 20).x} ${iso(30, 65, 20).y} ${receiver1.x} ${receiver1.y - 8}`} stroke="#facc15" strokeWidth="1" strokeDasharray="2 2" fill="none" />
+              <circle cx="150" cy="190" r="15" fill="#facc15" opacity="0.2" />
+              <path d="M 150 190 Q 140 100 70 10" stroke="#facc15" strokeWidth="1" strokeDasharray="2 2" fill="none" />
               
-              <rect x={server1.x - 30} y={server1.y - 32} width="60" height="14" rx="4" fill="#1e293b" stroke="#facc15" strokeWidth="1" />
-              <text x={server1.x} y={server1.y - 23} fill="#facc15" fontSize="7" textAnchor="middle" fontWeight="bold">เสิร์ฟคนที่ 1</text>
+              <rect x="120" y="145" width="60" height="14" rx="4" fill="#1e293b" stroke="#facc15" strokeWidth="1" />
+              <text x="150" y="154" fill="#facc15" fontSize="7" textAnchor="middle" fontWeight="bold">เสิร์ฟคนที่ 1</text>
             </g>
 
             {/* Frame 2: Server 1 loses rally */}
             <g className="dbl-step-2">
-              <circle cx={server1.x} cy={server1.y} r="15" fill="#ef4444" opacity="0.2" />
-              <path d={`M ${server1.x - 8} ${server1.y - 20} L ${server1.x + 8} ${server1.y - 4} M ${server1.x - 8} ${server1.y - 4} L ${server1.x + 8} ${server1.y - 20}`} stroke="#ef4444" strokeWidth="3" />
+              <circle cx="150" cy="190" r="15" fill="#ef4444" opacity="0.2" />
+              <path d="M 142 182 L 158 198 M 142 198 L 158 182" stroke="#ef4444" strokeWidth="3" />
               
-              <rect x={server1.x - 30} y={server1.y - 36} width="60" height="14" rx="4" fill="#1e293b" stroke="#ef4444" strokeWidth="1" />
-              <text x={server1.x} y={server1.y - 27} fill="#fca5a5" fontSize="7" textAnchor="middle" fontWeight="bold">ตีเสีย (หมดสิทธิ์)</text>
+              <rect x="120" y="145" width="60" height="14" rx="4" fill="#1e293b" stroke="#ef4444" strokeWidth="1" />
+              <text x="150" y="154" fill="#fca5a5" fontSize="7" textAnchor="middle" fontWeight="bold">ตีเสีย (หมดสิทธิ์)</text>
             </g>
 
             {/* Frame 3: Serve passes to Server 2 */}
             <g className="dbl-step-3">
-              <path d={`M ${server1.x - 15} ${server1.y - 6} Q ${iso(30, 110, 5).x} ${iso(30, 110, 5).y} ${server2.x + 15} ${server2.y - 6}`} stroke="#a3e635" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
+              <path d="M 130 190 Q 100 170 70 190" stroke="#a3e635" strokeWidth="1.5" strokeDasharray="2 2" fill="none" />
               
-              <circle cx={server2.x} cy={server2.y} r="15" fill="#a3e635" opacity="0.2" />
-              <path d={`M ${server2.x} ${server2.y - 8} Q ${iso(30, 65, 20).x} ${iso(30, 65, 20).y} ${receiver2.x} ${receiver2.y - 8}`} stroke="#a3e635" strokeWidth="1" strokeDasharray="2 2" fill="none" />
+              <circle cx="50" cy="190" r="15" fill="#a3e635" opacity="0.2" />
+              <path d="M 50 190 Q 60 100 130 10" stroke="#a3e635" strokeWidth="1" strokeDasharray="2 2" fill="none" />
               
-              <rect x={server2.x - 30} y={server2.y - 32} width="60" height="14" rx="4" fill="#1e293b" stroke="#a3e635" strokeWidth="1" />
-              <text x={server2.x} y={server2.y - 23} fill="#a3e635" fontSize="7" textAnchor="middle" fontWeight="bold">เปลี่ยนให้คนที่ 2</text>
+              <rect x="20" y="145" width="60" height="14" rx="4" fill="#1e293b" stroke="#a3e635" strokeWidth="1" />
+              <text x="50" y="154" fill="#a3e635" fontSize="7" textAnchor="middle" fontWeight="bold">เปลี่ยนให้คนที่ 2</text>
             </g>
-
           </svg>
         </div>
       );
